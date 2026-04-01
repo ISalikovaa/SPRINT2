@@ -4,28 +4,28 @@ import ru.yandex.model.Food;
 
 public class ShoppingCart {
 
-    private final Food[] product;
+    private final Food[] products;
     public ShoppingCart(Food[] product) {
-        this.product = product;
+        this.products = product;
     }
 
     public double getTotalAmountWithoutDiscount() {
         double amountWithoutDiscount = 0.0;
-        for (int i = 0; i < product.length; i++) {
-            amountWithoutDiscount = amountWithoutDiscount + product[i].getAmount() * product[i].getPrice();
+        for (int i = 0; i < products.length; i++) {
+            amountWithoutDiscount = amountWithoutDiscount + products[i].getAmount() * products[i].getPrice();
         }
         return amountWithoutDiscount;
     }
 
     public double getTotalAmountWithDiscount() {
         double amountWithDiscount = 0.0;
-        for (int i = 0; i < product.length; i++) {
-            if (product[i].getDiscount() != 0) {
-                double amountWithoutDiscount = product[i].getAmount() * product[i].getPrice();
-                double discount = (100 - product[i].getDiscount()) / 100;
+        for (int i = 0; i < products.length; i++) {
+            if (products[i].getDiscount() != 0) {
+                double amountWithoutDiscount = products[i].getAmount() * products[i].getPrice();
+                double discount = (100 - products[i].getDiscount()) / 100;
                 amountWithDiscount = amountWithDiscount + (amountWithoutDiscount * discount);
             } else {
-                amountWithDiscount = amountWithDiscount + product[i].getAmount() * product[i].getPrice();
+                amountWithDiscount = amountWithDiscount + products[i].getAmount() * products[i].getPrice();
             }
         }
         return amountWithDiscount;
@@ -33,9 +33,9 @@ public class ShoppingCart {
 
     public double getTotalAmountVegetarianProductsWithoutDiscount() {
         double amountVegetarianProducts = 0.0;
-        for (int i = 0; i < product.length; i++) {
-            if (product[i].isVegetarian()) {
-                amountVegetarianProducts = amountVegetarianProducts + product[i].getAmount() * product[i].getPrice();
+        for (int i = 0; i < products.length; i++) {
+            if (products[i].isVegetarian()) {
+                amountVegetarianProducts = amountVegetarianProducts + products[i].getAmount() * products[i].getPrice();
             }
         }
         return amountVegetarianProducts;
